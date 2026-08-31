@@ -1,0 +1,432 @@
+/* ═══════════════════════════════════════
+   Game Companion — Linear Dark UI
+   ═══════════════════════════════════════ */
+
+:root {
+  --bg-deep:    #08090a;
+  --bg-panel:   #0f1011;
+  --bg-surface: #191a1b;
+  --bg-hover:   #23252a;
+
+  --text-primary:   #f7f8f8;
+  --text-secondary: #d0d6e0;
+  --text-muted:     #8a8f98;
+  --text-subtle:    #62666d;
+
+  --accent:       #5e6ad2;
+  --accent-hover: #7170ff;
+  --accent-glow:  rgba(94, 106, 210, 0.15);
+
+  --danger:  #e5484d;
+  --success: #27a644;
+  --warning: #f5a623;
+
+  --border-subtle:  rgba(255,255,255,0.05);
+  --border-default: rgba(255,255,255,0.08);
+  --border-strong:  rgba(255,255,255,0.12);
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-full: 9999px;
+
+  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border-default);
+}
+
+/* ── 拖拽手柄 ─────────────────────── */
+
+#drag-handle {
+  display: flex;
+  align-items: center;
+  padding: 10px 12px;
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--border-subtle);
+  cursor: grab;
+  -webkit-app-region: drag;
+  flex-shrink: 0;
+}
+
+#drag-handle:active {
+  cursor: grabbing;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  margin-right: 8px;
+  flex-shrink: 0;
+  transition: background 0.3s;
+}
+
+.status-dot.running { background: var(--success); }
+.status-dot.speaking { background: var(--accent); animation: pulse 0.8s infinite; }
+.status-dot.error { background: var(--danger); }
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.title {
+  font-size: 13px;
+  font-weight: 510;
+  color: var(--text-secondary);
+  letter-spacing: -0.13px;
+}
+
+.handle-actions {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+  -webkit-app-region: no-drag;
+}
+
+.icon-btn {
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 14px;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+}
+
+.icon-btn:hover {
+  background: rgba(255,255,255,0.06);
+  color: var(--text-secondary);
+}
+
+#btn-close:hover {
+  background: rgba(229,72,77,0.15);
+  color: var(--danger);
+}
+
+/* ── 游戏信息条 ───────────────────── */
+
+#game-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 11px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+#game-bar.hidden { display: none; }
+
+#game-name {
+  font-weight: 510;
+  color: var(--success);
+}
+
+#game-name::before {
+  content: "● ";
+  font-size: 8px;
+}
+
+/* ── 模式条 ───────────────────────── */
+
+#mode-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px;
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+}
+
+.mode-btn {
+  padding: 3px 10px;
+  border: 1px solid var(--border-default);
+  background: rgba(255,255,255,0.02);
+  color: var(--text-muted);
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: 510;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.mode-btn:hover {
+  background: rgba(255,255,255,0.05);
+  color: var(--text-secondary);
+}
+
+.mode-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.flex-grow { flex: 1; }
+
+.action-btn {
+  padding: 4px 12px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: 510;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.action-btn:hover { background: var(--accent-hover); }
+.action-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.action-btn.running {
+  background: rgba(229,72,77,0.15);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+.action-btn.running:hover {
+  background: rgba(229,72,77,0.25);
+}
+.auto-btn { border-color: var(--warning); background: rgba(245,166,35,0.15); color: var(--warning); }
+.auto-btn:hover { background: rgba(245,166,35,0.25); }
+.auto-btn.active { background: var(--warning); color: #000; }
+
+/* ── 评论流 ───────────────────────── */
+
+#commentary-stream {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#commentary-stream::-webkit-scrollbar {
+  width: 4px;
+}
+#commentary-stream::-webkit-scrollbar-track {
+  background: transparent;
+}
+#commentary-stream::-webkit-scrollbar-thumb {
+  background: var(--border-default);
+  border-radius: 2px;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: 8px;
+  color: var(--text-muted);
+}
+
+.empty-icon {
+  font-size: 32px;
+  opacity: 0.5;
+  margin-bottom: 4px;
+}
+
+.empty-state p {
+  font-size: 13px;
+}
+.empty-state .sub {
+  font-size: 11px;
+  color: var(--text-subtle);
+}
+
+/* 评论气泡 */
+.commentary-bubble {
+  display: flex;
+  gap: 8px;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.bubble-avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-md);
+  background: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.bubble-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.bubble-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 2px;
+}
+
+.bubble-tag {
+  font-size: 10px;
+  font-weight: 510;
+  padding: 1px 6px;
+  border-radius: var(--radius-full);
+  text-transform: uppercase;
+}
+
+.bubble-tag.danger { background: rgba(229,72,77,0.15); color: var(--danger); }
+.bubble-tag.resource { background: rgba(245,166,35,0.15); color: var(--warning); }
+.bubble-tag.progress { background: rgba(39,166,68,0.15); color: var(--success); }
+.bubble-tag.opportunity { background: rgba(94,106,210,0.15); color: var(--accent-hover); }
+.bubble-tag.death { background: rgba(229,72,77,0.2); color: var(--danger); }
+.bubble-tag.status { background: rgba(255,255,255,0.06); color: var(--text-muted); }
+.bubble-tag.general { background: transparent; color: var(--text-subtle); }
+
+.bubble-time {
+  font-size: 10px;
+  color: var(--text-subtle);
+  font-weight: 300;
+}
+
+.bubble-text {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+/* 用户提问气泡 */
+.bubble-user .bubble-avatar {
+  background: var(--bg-hover);
+}
+.bubble-user .bubble-text {
+  color: var(--text-primary);
+}
+
+/* ── 输入栏 ───────────────────────── */
+
+#input-bar {
+  display: flex;
+  gap: 6px;
+  padding: 8px 12px;
+  background: var(--bg-panel);
+  border-top: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+}
+
+#chat-input {
+  flex: 1;
+  padding: 6px 10px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-family: var(--font);
+  font-size: 12px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+#chat-input:focus {
+  border-color: var(--accent);
+}
+
+#chat-input:disabled {
+  opacity: 0.3;
+}
+
+#chat-input::placeholder {
+  color: var(--text-subtle);
+}
+
+#btn-send {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--border-default);
+  background: rgba(255,255,255,0.03);
+  color: var(--text-muted);
+  font-size: 14px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+}
+
+#btn-send:hover:not(:disabled) {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+#btn-send:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* ── 设置面板 ───────────────────── */
+#settings-panel { position:absolute; top:38px; left:0; right:0; bottom:0; background:var(--bg-deep); z-index:10; display:flex; flex-direction:column; }
+#settings-panel.hidden { display:none; }
+.settings-header { display:flex; align-items:center; justify-content:space-between; padding:10px 12px; border-bottom:1px solid var(--border-subtle); font-size:13px; font-weight:510; color:var(--text-secondary); }
+.settings-body { flex:1; padding:12px; overflow-y:auto; }
+.setting-item { display:flex; align-items:center; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--border-subtle); }
+.setting-item.danger { border-color:rgba(229,72,77,0.15); }
+.setting-info { flex:1; }
+.setting-label { font-size:12px; font-weight:510; color:var(--text-primary); }
+.setting-desc { font-size:10px; color:var(--text-muted); margin-top:2px; display:block; }
+.danger-btn { padding:4px 10px; border:1px solid var(--danger); background:rgba(229,72,77,0.1); color:var(--danger); font-family:var(--font); font-size:11px; font-weight:510; border-radius:var(--radius-md); cursor:pointer; transition:all 0.15s; }
+.danger-btn:hover { background:rgba(229,72,77,0.25); }
+.setting-confirm { margin-top:12px; padding:10px; background:rgba(229,72,77,0.08); border:1px solid rgba(229,72,77,0.2); border-radius:var(--radius-md); font-size:11px; color:var(--text-secondary); }
+.setting-confirm.hidden { display:none; }
+.confirm-actions { display:flex; gap:8px; margin-top:8px; }
+.confirm-yes { flex:1; }
+.ghost-btn { flex:1; padding:4px 10px; border:1px solid var(--border-default); background:rgba(255,255,255,0.03); color:var(--text-muted); font-family:var(--font); font-size:11px; font-weight:510; border-radius:var(--radius-md); cursor:pointer; }
+.ghost-btn:hover { background:rgba(255,255,255,0.06); }

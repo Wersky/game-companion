@@ -1,0 +1,13 @@
+{
+  "api_base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+  "api_key": "sk-your-api-key-here",
+  "vision_model": "qwen3-vl-plus",
+  "vision_provider": "openai",
+  "tts_voice": "xiaoxiao",
+  "window_width": 340,
+  "window_height": 520,
+  "window_x": null,
+  "window_y": null,
+  "always_on_top": true,
+  "frameless": true
+}

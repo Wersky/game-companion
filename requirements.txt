@@ -1,0 +1,27 @@
+# Game Companion — AI 游戏观战伙伴
+# 依赖清单
+
+# Web 框架
+fastapi>=0.110
+uvicorn[standard]>=0.29
+websockets>=12.0
+
+# 桌面窗口
+pywebview>=6.0
+
+# 截屏 (Windows 原生)
+mss>=9.0
+Pillow>=10.0
+
+# TTS
+edge-tts>=7.0
+
+# 语音输入 (PTT)
+pynput>=1.7
+SpeechRecognition>=3.10
+
+# HTTP
+aiohttp>=3.9
+
+# YOLO 本地 UI 检测 (方案B)
+ultralytics>=8.3

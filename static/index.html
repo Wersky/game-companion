@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Companion</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <!-- 拖拽手柄 -->
+  <div id="drag-handle">
+    <div class="status-dot" id="status-dot"></div>
+    <span class="title">Game Companion</span>
+    <div class="handle-actions">
+      <button class="icon-btn" id="btn-settings" title="设置">⚙</button>
+      <button class="icon-btn" id="btn-mini" title="最小化到托盘">─</button>
+      <button class="icon-btn" id="btn-close" title="关闭">✕</button>
+    </div>
+  </div>
+
+  <!-- 设置面板 -->
+  <div id="settings-panel" class="hidden">
+    <div class="settings-header">
+      <span>⚙ 设置</span>
+      <button class="icon-btn" id="btn-settings-close">✕</button>
+    </div>
+    <div class="settings-body">
+      <div class="setting-item danger">
+        <div class="setting-info">
+          <span class="setting-label">🗑 删除游戏记忆</span>
+          <span class="setting-desc">清除 AI 学到的所有按钮位置和操作流程</span>
+        </div>
+        <button class="danger-btn" id="btn-delete-memory">删除</button>
+      </div>
+      <div class="setting-confirm hidden" id="confirm-box">
+        <span>⚠ 此操作不可撤销！确定要删除所有记忆吗？</span>
+        <div class="confirm-actions">
+          <button class="danger-btn confirm-yes" id="btn-confirm-yes">确定删除</button>
+          <button class="ghost-btn" id="btn-confirm-no">取消</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 游戏信息条 -->
+  <div id="game-bar" class="hidden">
+    <span id="game-name">未检测到游戏</span>
+    <span id="game-stats"></span>
+  </div>
+
+  <!-- 模式选择 -->
+  <div id="mode-bar">
+    <button class="mode-btn active" data-mode="coach">教练</button>
+    <button class="mode-btn" data-mode="caster">解说</button>
+    <button class="mode-btn" data-mode="comedy">吐槽</button>
+    <div class="flex-grow"></div>
+    <button class="action-btn auto-btn" id="btn-autoplay">🤖 托管</button>
+    <button class="action-btn" id="btn-toggle" disabled>▶ 开始</button>
+  </div>
+
+  <!-- 评论流 -->
+  <div id="commentary-stream">
+    <div class="empty-state">
+      <div class="empty-icon">🎮</div>
+      <p>点击开始，AI 将自动观战</p>
+      <p class="sub">支持 Minecraft、小丑牌等任意游戏</p>
+    </div>
+  </div>
+
+  <!-- 输入区 -->
+  <div id="input-bar">
+    <input type="text" id="chat-input" placeholder="问点什么..." disabled>
+    <button id="btn-send" disabled>→</button>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

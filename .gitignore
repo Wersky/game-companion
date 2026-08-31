@@ -1,0 +1,24 @@
+# Game Companion
+
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+captures/
+*.spec.lock
+
+# 本地配置与密钥（绝不提交）
+config.json
+.env
+*.db
+
+# 训练数据与模型（体积大 / 含游戏截图，不入库）
+models/
+training_data/
+runs/
+
+# 本地工作产物
+*.log
+.DS_Store
